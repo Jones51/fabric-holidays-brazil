@@ -10,6 +10,8 @@ The number of business days in a year depends on which national holidays fall on
 
 ![Dashboard](images/dashboard.png)
 
+The report is published in the [Power BI service](https://app.powerbi.com/groups/a0186c65-28ca-4e1d-b63f-bd2c0d4285b9/reports/cc202a0c-034b-4fec-b955-2eb4eaa6af5c/967398a38850435785ba). Opening it requires a Power BI sign-in and permission to view it.
+
 ## Architecture
 
 <picture>
@@ -51,11 +53,35 @@ A date table related to the holidays table, with four DAX measures: `National Ho
 
 ![Semantic model](images/semantic-model.png)
 
+## Performance review
+
+The report was recorded with Performance Analyzer in Power BI Desktop, and two of its queries were timed in DAX Studio. Speed was not a problem: changing the year updates the page in about 0.3 seconds once the first queries have run. The recording did show interactions that were not useful.
+
+| Finding in the recording | Decision |
+|---|---|
+| Clicking a year bar combined that year with the year filter, so the holiday list came back empty | The yearly chart no longer filters the other visuals |
+| Clicking a month also filtered the four cards, which describe the full year | The monthly chart no longer filters the cards |
+| In DAX Studio, the two queries took 17 to 97 ms on the server | Keep the measures as they are |
+
+Effect of the change, from one recording before and one after:
+
+| Action | Queries before | Queries after | Time before | Time after |
+|---|---|---|---|---|
+| Click a month | 6 | 2 | 324 ms | 221 ms |
+| Change the year | 6 | 6 | 310 ms | 303 ms |
+
+![Performance Analyzer recording after the change](images/performance-analyzer.png)
+
+In DAX Studio, *Server ms* is the time spent in the model, split into calculation (FE) and data reading (SE). *Client ms* also includes the network.
+
+![Query timings in DAX Studio](images/dax-studio.png)
+
 ## Known limitations
 
 - State and city holidays are not included, and optional days off are not deducted from business days.
 - The source is a rule-generated calendar. Holidays created by future laws need to be added to the transformation notebook.
 - The report has a live connection to the author's Fabric workspace, so it does not open with data until you point it to your own (step 5 below).
+- The performance review does not cover the first load of the page.
 
 ## Run it in Fabric
 
