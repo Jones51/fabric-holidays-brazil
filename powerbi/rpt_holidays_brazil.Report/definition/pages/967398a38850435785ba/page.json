@@ -10,6 +10,56 @@
       "source": "year_slicer",
       "target": "holidays_by_year",
       "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_year",
+      "target": "holidays_by_month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_year",
+      "target": "holiday_list",
+      "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_year",
+      "target": "card_national",
+      "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_year",
+      "target": "card_weekday",
+      "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_year",
+      "target": "card_weekend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_year",
+      "target": "card_business_days",
+      "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_month",
+      "target": "card_national",
+      "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_month",
+      "target": "card_weekday",
+      "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_month",
+      "target": "card_weekend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "holidays_by_month",
+      "target": "card_business_days",
+      "type": "NoFilter"
     }
   ]
 }

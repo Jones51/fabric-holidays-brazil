@@ -3,7 +3,7 @@
   "version": "4.0",
   "datasetReference": {
     "byConnection": {
-      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/joao-bi-reports;Initial Catalog=sm_holidays_brazil;Integrated Security=ClaimsToken;semanticModelId=4ecbd18b-8a81-4b17-a4de-6c63b1e9e2d7"
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/joao-bi-reports;initial catalog=sm_holidays_brazil;access mode=readonly;integrated security=ClaimsToken;semanticmodelid=4ecbd18b-8a81-4b17-a4de-6c63b1e9e2d7"
     }
   }
 }

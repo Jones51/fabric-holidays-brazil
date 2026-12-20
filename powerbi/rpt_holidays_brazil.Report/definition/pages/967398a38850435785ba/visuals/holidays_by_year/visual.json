@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "holidays_by_year",
   "position": {
     "x": 32,
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_date.year",
               "nativeQueryRef": "year",
-              "displayName": "Year",
-              "active": true
+              "active": true,
+              "displayName": "Year"
             }
           ]
         },
@@ -83,8 +83,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
