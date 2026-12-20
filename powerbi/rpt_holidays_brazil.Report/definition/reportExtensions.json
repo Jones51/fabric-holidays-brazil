@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/reportExtension/1.0.0/schema.json",
+  "name": "extension",
+  "entities": [
+    {
+      "name": "holidays_brazil",
+      "measures": [
+        {
+          "name": "National Holidays vs PY",
+          "dataType": "Text",
+          "expression": "// Change against the previous year\nVAR SelectedYear = SELECTEDVALUE ( dim_date[year] )\nVAR Prior =\n    CALCULATE ( [National Holidays], ALL ( dim_date ), dim_date[year] = SelectedYear - 1 )\nRETURN\n    IF (\n        ISBLANK ( Prior ),\n        \"No prior year\",\n        IF (\n            [National Holidays] = Prior,\n            \"Same as \" & ( SelectedYear - 1 ),\n            FORMAT ( [National Holidays] - Prior, \"+0;-0\" ) & \" vs \" & ( SelectedYear - 1 )\n        )\n    )"
+        },
+        {
+          "name": "Weekday National Holidays vs PY",
+          "dataType": "Text",
+          "expression": "// Change against the previous year\nVAR SelectedYear = SELECTEDVALUE ( dim_date[year] )\nVAR Prior =\n    CALCULATE ( [Weekday National Holidays], ALL ( dim_date ), dim_date[year] = SelectedYear - 1 )\nRETURN\n    IF (\n        ISBLANK ( Prior ),\n        \"No prior year\",\n        IF (\n            [Weekday National Holidays] = Prior,\n            \"Same as \" & ( SelectedYear - 1 ),\n            FORMAT ( [Weekday National Holidays] - Prior, \"+0;-0\" ) & \" vs \" & ( SelectedYear - 1 )\n        )\n    )"
+        },
+        {
+          "name": "Weekend National Holidays vs PY",
+          "dataType": "Text",
+          "expression": "// Change against the previous year\nVAR SelectedYear = SELECTEDVALUE ( dim_date[year] )\nVAR Prior =\n    CALCULATE ( [Weekend National Holidays], ALL ( dim_date ), dim_date[year] = SelectedYear - 1 )\nRETURN\n    IF (\n        ISBLANK ( Prior ),\n        \"No prior year\",\n        IF (\n            [Weekend National Holidays] = Prior,\n            \"Same as \" & ( SelectedYear - 1 ),\n            FORMAT ( [Weekend National Holidays] - Prior, \"+0;-0\" ) & \" vs \" & ( SelectedYear - 1 )\n        )\n    )"
+        },
+        {
+          "name": "Business Days vs PY",
+          "dataType": "Text",
+          "expression": "// Change against the previous year\nVAR SelectedYear = SELECTEDVALUE ( dim_date[year] )\nVAR Prior =\n    CALCULATE ( [Business Days], ALL ( dim_date ), dim_date[year] = SelectedYear - 1 )\nRETURN\n    IF (\n        ISBLANK ( Prior ),\n        \"No prior year\",\n        IF (\n            [Business Days] = Prior,\n            \"Same as \" & ( SelectedYear - 1 ),\n            FORMAT ( [Business Days] - Prior, \"+0;-0\" ) & \" vs \" & ( SelectedYear - 1 )\n        )\n    )"
+        },
+        {
+          "name": "Holiday Impact",
+          "dataType": "Text",
+          "expression": "// Text label, so the meaning does not depend on color\nSWITCH (\n    TRUE (),\n    [Weekday National Holidays] > 0, \"Business day lost\",\n    [Weekend National Holidays] > 0, \"Weekend\"\n)"
+        },
+        {
+          "name": "Holiday Impact Color",
+          "dataType": "Text",
+          "expression": "// Blue when the holiday costs a business day, gray otherwise\nIF ( [Weekday National Holidays] > 0, \"#1F5FA8\", \"#5B6472\" )"
+        }
+      ]
+    }
+  ]
+}

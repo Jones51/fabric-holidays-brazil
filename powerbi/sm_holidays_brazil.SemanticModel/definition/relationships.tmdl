@@ -1,0 +1,4 @@
+relationship 013bc3a0-6475-b2d2-d1d2-3ec00ba1281f
+	fromColumn: holidays_brazil.holiday_date
+	toColumn: dim_date.date
+

@@ -1,0 +1,80 @@
+table holidays_brazil
+	lineageTag: 75aaeb21-393d-43c6-b1cb-2420a61eafc0
+	sourceLineageTag: [gold].[holidays_brazil]
+
+	measure 'National Holidays' =
+			
+			// Number of national holidays in the selected period
+			CALCULATE ( COUNTROWS ( holidays_brazil ), holidays_brazil[is_national] = TRUE () )
+		formatString: 0
+		lineageTag: 5d565056-28c0-4e12-a899-958bdb445d38
+
+		changedProperty = Name
+
+	measure 'Weekday National Holidays' =
+			
+			// National holidays from Monday to Friday, which reduce business days
+			CALCULATE ( [National Holidays], dim_date[is_weekend] = FALSE () )
+		formatString: 0
+		lineageTag: a7da5b08-cc6a-4d3f-b266-28d2ef04f77e
+
+		changedProperty = Name
+
+	measure 'Weekend National Holidays' =
+			
+			// National holidays that fall on a Saturday or Sunday
+			CALCULATE ( [National Holidays], dim_date[is_weekend] = TRUE () )
+		formatString: 0
+		lineageTag: cd5a20f8-83e4-47f1-872f-ff8ceb66f41b
+
+		changedProperty = Name
+
+	measure 'Business Days' =
+			
+			// Weekdays minus the national holidays that fall on weekdays
+			CALCULATE ( COUNTROWS ( dim_date ), dim_date[is_weekend] = FALSE () )
+			    - [Weekday National Holidays]
+		formatString: 0
+		lineageTag: b500d40f-9167-46c0-87c5-7bbba5039daf
+
+		changedProperty = Name
+
+	column holiday_date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 6475f105-4421-49ee-865d-32bbd47bef9f
+		sourceLineageTag: holiday_date
+		summarizeBy: none
+		sourceColumn: holiday_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name
+		dataType: string
+		lineageTag: 6c37a63d-39c4-4add-9ce8-14e9ffabb494
+		sourceLineageTag: holiday_name
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_national
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 71ee8c84-ec3e-4a00-b36c-30f348b6fb93
+		sourceLineageTag: is_national
+		summarizeBy: none
+		sourceColumn: is_national
+
+		annotation SummarizationSetBy = Automatic
+
+	partition holidays_brazil = entity
+		mode: directLake
+		source
+			entityName: holidays_brazil
+			schemaName: gold
+			expressionSource: 'DirectLake - joao_lakehouse'
+

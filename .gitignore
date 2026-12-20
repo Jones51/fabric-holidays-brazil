@@ -1,0 +1,6 @@
+# Power BI local files (user settings and data cache)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Local planning notes
+_brief/

@@ -1,0 +1,11 @@
+expression 'DirectLake - joao_lakehouse' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/a0186c65-28ca-4e1d-b63f-bd2c0d4285b9/ba59afdd-671c-4904-a706-24bf2b912e04", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: e03c0be6-3bfe-41a4-acff-be01c818689f
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[us_population_county_area]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[publicholidays]"}},"objectType":"Table"}]
+
